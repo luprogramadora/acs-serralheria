@@ -75,4 +75,68 @@ function fecharMenu() {
                                                                                                                                                                                                                                                                                                                                                                             observador.observe(elemento);
                                                                                                                                                                                                                                                                                                                                                                                 });
                                                                                                                                                                                                                                                                                                                                                                                 }
-                                                                                                                                                                                                                                                                                                                                                                                
+                                                                                                                                                                                                                                                                                                                                                                                GALERIA INTERATIVA
+
+const fotos = document.querySelectorAll(".foto-projeto");
+const lightbox = document.getElementById("lightbox");
+const fotoAmpliada = document.getElementById("foto-ampliada");
+const legenda = document.getElementById("legenda-foto");
+
+let indiceAtual = 0;
+
+function abrirFoto(indice) {
+    indiceAtual = (indice + fotos.length) % fotos.length;
+
+    const imagem = fotos[indiceAtual].querySelector("img");
+
+    fotoAmpliada.src = imagem.src;
+    fotoAmpliada.alt = imagem.alt;
+    legenda.textContent = imagem.alt;
+
+    lightbox.classList.add("aberta");
+    document.body.style.overflow = "hidden";
+}
+
+function fecharFoto() {
+    lightbox.classList.remove("aberta");
+    document.body.style.overflow = "";
+}
+
+fotos.forEach((foto, indice) => {
+    foto.addEventListener("click", () => {
+        abrirFoto(indice);
+    });
+});
+
+document.getElementById("fechar-foto")
+    .addEventListener("click", fecharFoto);
+
+document.getElementById("foto-anterior")
+    .addEventListener("click", () => {
+        abrirFoto(indiceAtual - 1);
+    });
+
+document.getElementById("proxima-foto")
+    .addEventListener("click", () => {
+        abrirFoto(indiceAtual + 1);
+    });
+
+lightbox.addEventListener("click", evento => {
+    if (evento.target === lightbox) {
+        fecharFoto();
+    }
+});
+
+document.addEventListener("keydown", evento => {
+    if (!lightbox.classList.contains("aberta")) return;
+
+    if (evento.key === "Escape") fecharFoto();
+
+    if (evento.key === "ArrowLeft") {
+        abrirFoto(indiceAtual - 1);
+    }
+
+    if (evento.key === "ArrowRight") {
+        abrirFoto(indiceAtual + 1);
+    }
+});
