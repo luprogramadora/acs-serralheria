@@ -1,4 +1,4 @@
-
+i
 // MENU RESPONSIVO
 
 const botaoMenu = document.getElementById("menu-mobile");
@@ -75,7 +75,7 @@ function fecharMenu() {
                                                                                                                                                                                                                                                                                                                                                                             observador.observe(elemento);
                                                                                                                                                                                                                                                                                                                                                                                 });
                                                                                                                                                                                                                                                                                                                                                                                 }
-                                                                                                                                                                                                                                                                                                                                                                                GALERIA INTERATIVA
+                                                                                                                                                                                                                                                                                                                                                                              //  GALERIA INTERATIVA
 
 const fotos = document.querySelectorAll(".foto-projeto");
 const lightbox = document.getElementById("lightbox");
