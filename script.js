@@ -140,3 +140,30 @@ document.addEventListener("keydown", evento => {
         abrirFoto(indiceAtual + 1);
     }
 });
+// EFEITO MÁQUINA DE ESCREVER
+
+document.addEventListener("DOMContentLoaded", () => {
+    const titulo = document.getElementById("texto-digitando");
+
+    if (!titulo) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const texto = titulo.textContent.trim();
+    let posicao = 0;
+
+    titulo.textContent = "";
+    titulo.classList.add("digitando");
+
+    function digitarTexto() {
+        if (posicao < texto.length) {
+            titulo.textContent += texto.charAt(posicao);
+            posicao++;
+            setTimeout(digitarTexto, 65);
+        } else {
+            titulo.classList.remove("digitando");
+        }
+    }
+
+    digitarTexto();
+});
