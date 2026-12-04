@@ -40,7 +40,7 @@
         <header class="cabecalho">
 
                 <a href="#inicio" class="logo">
-                        <img src="ACS-logo.jpg.jpeg" alt="ACS Serralheria">
+                        <img src="ACS-logo.jpg" alt="ACS Serralheria">
                 </a>
 
                 <nav class="menu" id="menu">
@@ -151,7 +151,7 @@
                         </div>
 
                         <div class="sobre-logo">
-                                <img src="ACS-logo.jpg.jpeg" alt="ACS Serralheria">
+                                <img src="ACS-logo.jpg" alt="ACS Serralheria">
                         </div>
 
                 </section>
@@ -227,22 +227,22 @@
     <div class="galeria-grid">
 
         <figure class="foto-projeto">
-            <img src="portao1.jpg.jpeg" alt="Portão personalizado">
+            <img src="portao1.jpg" alt="Portão personalizado">
             <figcaption>Portões personalizados</figcaption>
         </figure>
 
         <figure class="foto-projeto">
-            <img src="portao2.jpg.jpeg" alt="Portão residencial">
+            <img src="portao2.jpg" alt="Portão residencial">
             <figcaption>Projetos residenciais</figcaption>
         </figure>
 
         <figure class="foto-projeto">
-            <img src="portao3.jpg.jpeg" alt="Portão metálico">
+            <img src="portao3.jpg" alt="Portão metálico">
             <figcaption>Portões metálicos</figcaption>
         </figure>
 
         <figure class="foto-projeto">
-            <img src="artistica.jpg.jpeg" alt="Serralheria artística">
+            <img src="artistica.jpg" alt="Serralheria artística">
             <figcaption>Serralheria artística</figcaption>
         </figure>
 
@@ -349,7 +349,7 @@
 
 <footer class="rodape">
 
-    <img src="ACS-logo.jpg.jpeg" alt="ACS Serralheria">
+    <img src="ACS-logo.jpg" alt="ACS Serralheria">
 
     <p>Qualidade, segurança e durabilidade em cada projeto!</p>
 
@@ -368,35 +368,75 @@
     WhatsApp
 </a>
 
-        <script src="script.js"></script>
+        <script src="script.js" defer></script>
 
-        <!-- GALERIA INTERATIVA -->
+        
+// GALERIA INTERATIVA
 
-<div class="lightbox" id="lightbox">
+const fotos = document.querySelectorAll(".foto-projeto");
+const lightbox = document.getElementById("lightbox");
+const fotoAmpliada = document.getElementById("foto-ampliada");
+const legenda = document.getElementById("legenda-foto");
 
-    <button class="fechar-foto"
-            id="fechar-foto"
-            aria-label="Fechar">
-        &times;
-    </button>
+let indiceAtual = 0;
 
-    <button class="foto-anterior"
-            id="foto-anterior"
-            aria-label="Foto anterior">
-        &#10094;
-    </button>
+function abrirFoto(indice) {
+    indiceAtual = (indice + fotos.length) % fotos.length;
 
-    <img id="foto-ampliada" alt="Projeto ampliado">
+    const imagem = fotos[indiceAtual].querySelector("img");
 
-    <button class="proxima-foto"
-            id="proxima-foto"
-            aria-label="Próxima foto">
-        &#10095;
-    </button>
+    fotoAmpliada.src = imagem.src;
+    fotoAmpliada.alt = imagem.alt;
+    legenda.textContent = imagem.alt;
 
-    <p id="legenda-foto"></p>
+    lightbox.classList.add("aberta");
+    document.body.style.overflow = "hidden";
+}
 
-</div>
+function fecharFoto() {
+    lightbox.classList.remove("aberta");
+    document.body.style.overflow = "";
+}
+
+fotos.forEach((foto, indice) => {
+    foto.addEventListener("click", () => {
+        abrirFoto(indice);
+    });
+});
+
+document.getElementById("fechar-foto")
+    .addEventListener("click", fecharFoto);
+
+document.getElementById("foto-anterior")
+    .addEventListener("click", () => {
+        abrirFoto(indiceAtual - 1);
+    });
+
+document.getElementById("proxima-foto")
+    .addEventListener("click", () => {
+        abrirFoto(indiceAtual + 1);
+    });
+
+lightbox.addEventListener("click", evento => {
+    if (evento.target === lightbox) {
+        fecharFoto();
+    }
+});
+
+document.addEventListener("keydown", evento => {
+    if (!lightbox.classList.contains("aberta")) return;
+
+    if (evento.key === "Escape") fecharFoto();
+
+    if (evento.key === "ArrowLeft") {
+        abrirFoto(indiceAtual - 1);
+    }
+
+    if (evento.key === "ArrowRight") {
+        abrirFoto(indiceAtual + 1);
+    }
+});
+        
 
 <!-- BOTÃO VOLTAR AO TOPO -->
 
