@@ -1,0 +1,883 @@
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101010;
+    color: #ffffff;
+}
+
+/* CABEÇALHO */
+
+.cabecalho {
+    width: 100%;
+    background: #f38f30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 6%;
+    border-bottom: 3px solid #ff8500;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* LOGO */
+
+.logo img {
+    width: 190px;
+    height: auto;
+    display: block;
+}
+
+/* MENU DE NAVEGAÇÃO */
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.menu a {
+    color: #151414;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    color: #f4f1ee;
+}
+
+.menu-mobile {
+    display: none;
+    background: transparent;
+    border: none;
+    color: #ff8500;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* PÁGINA INICIAL */
+
+.inicio {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 70px 8%;
+    background: linear-gradient(120deg,
+            #080808,
+            #242424,
+            #38200c);
+}
+
+.destaque {
+    color: #ff8500;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.inicio h1 {
+    font-size: clamp(34px, 5vw, 65px);
+    max-width: 850px;
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.inicio p {
+    font-size: 18px;
+    color: #cccccc;
+    max-width: 600px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+/* BOTÃO DE ORÇAMENTO */
+
+.botao {
+    display: inline-block;
+    background: #ff8500;
+    color: #101010;
+    padding: 17px 30px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+    box-shadow: 0 4px 20px #ff850033;
+}
+
+.botao:hover {
+    background: #ffa333;
+    transform: translateY(-3px);
+}
+
+/* VERSÃO PARA CELULAR */
+
+@media (max-width: 768px) {
+
+    .cabecalho {
+        padding: 12px 5%;
+    }
+
+    .logo img {
+        width: 145px;
+    }
+
+    .menu-mobile {
+        display: block;
+    }
+
+    .menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #080808;
+        flex-direction: column;
+        padding: 25px;
+        border-bottom: 2px solid #ff8500;
+    }
+
+    .menu.ativo {
+        display: flex;
+    }
+
+    .inicio {
+        min-height: 80vh;
+        padding: 50px 6%;
+    }
+
+    .inicio p {
+        font-size: 16px;
+    }
+}
+
+
+/* SOBRE A EMPRESA */
+
+section {
+    scroll-margin-top: 120px;
+}
+
+.sobre {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+    padding: 90px 8%;
+    background: #151515;
+}
+
+.sobre h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    margin: 20px 0;
+    line-height: 1.2;
+}
+
+.sobre p {
+    color: #bdbdbd;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.sobre-logo img {
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid #ff8500;
+    box-shadow: 0 0 30px #ff850022;
+}
+
+/* NOSSOS SERVIÇOS */
+
+.servicos {
+    padding: 90px 8%;
+    background: #0c0c0c;
+}
+
+.titulo-secao {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.titulo-secao h2 {
+    font-size: 38px;
+    margin: 15px 0;
+}
+
+.titulo-secao p {
+    color: #bdbdbd;
+}
+
+.servicos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.card-servico {
+    background: #191919;
+    padding: 30px;
+    border: 1px solid #333333;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.card-servico:hover {
+    transform: translateY(-6px);
+    border-color: #ff8500;
+    box-shadow: 0 5px 25px #ff850022;
+}
+
+.numero {
+    color: #ff8500;
+    font-size: 35px;
+    font-weight: bold;
+}
+
+.card-servico h3 {
+    font-size: 21px;
+    margin: 18px 0 12px;
+}
+
+.card-servico p {
+    color: #bdbdbd;
+    line-height: 1.7;
+}
+
+/* ADAPTAÇÃO PARA CELULAR */
+
+@media (max-width: 768px) {
+
+    .sobre {
+        grid-template-columns: 1fr;
+        padding: 60px 6%;
+    }
+
+    .servicos {
+        padding: 60px 6%;
+    }
+
+    .servicos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .titulo-secao h2 {
+        font-size: 30px;
+    }
+
+}
+
+/* GALERIA DE PROJETOS */
+
+.galeria {
+    padding: 90px 8%;
+    background: #151515;
+}
+
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.foto-projeto {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 2px solid #ff8500;
+}
+
+.foto-projeto img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    display: block;
+    transition: 0.5s;
+}
+
+.foto-projeto:hover img {
+    transform: scale(1.08);
+}
+
+.foto-projeto figcaption {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 25px;
+    background: linear-gradient(transparent, #000);
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
+    .galeria-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .foto-projeto img {
+        height: 250px;
+    }
+}
+
+/* CONTATO */
+
+.contato {
+    padding: 90px 8%;
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        #101010,
+        #38200c
+    );
+}
+
+.contato h2 {
+    font-size: clamp(28px, 4vw, 45px);
+    margin: 20px 0;
+}
+
+.contato p {
+    color: #cccccc;
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.contato-info {
+    margin: 30px 0;
+}
+
+.contato .botao {
+    margin-top: 15px;
+}
+
+/* RODAPÉ */
+
+.rodape {
+    background: #050505;
+    border-top: 3px solid #ff8500;
+    text-align: center;
+    padding: 40px 6% 90px;
+}
+
+.rodape img {
+    width: 200px;
+    max-width: 100%;
+    margin-bottom: 20px;
+}
+
+.rodape p {
+    color: #aaaaaa;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+/* WHATSAPP FLUTUANTE */
+
+.whatsapp {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25d366;
+    color: #080808;
+    padding: 16px 25px;
+    border-radius: 50px;
+    font-weight: bold;
+    text-decoration: none;
+    z-index: 999;
+    box-shadow: 0 5px 20px #00000066;
+    transition: 0.3s;
+}
+
+.whatsapp:hover {
+    transform: scale(1.05);
+}
+
+/* ACABAMENTO PROFISSIONAL */
+
+body {
+    font-family: 'Montserrat', sans-serif;
+}
+
+h1, h2, h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+}
+
+h1, h2 {
+    letter-spacing: 0.5px;
+}
+
+.inicio h1 {
+    font-size: clamp(45px, 7vw, 95px);
+    text-transform: uppercase;
+    line-height: 1.05;
+}
+
+.titulo-secao h2 {
+    font-size: clamp(38px, 5vw, 60px);
+}
+
+.card-servico h3 {
+    font-size: 28px;
+}
+
+::selection {
+    background: #ff8500;
+    color: #080808;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #101010;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ff8500;
+    border-radius: 10px;
+}
+
+/* FUNDO INDUSTRIAL PROFISSIONAL */
+
+.inicio {
+    position: relative;
+    min-height: 90vh;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.95),
+            rgba(0, 0, 0, 0.70),
+            rgba(0, 0, 0, 0.25)
+        ),
+        url("sold.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #151515;
+
+    border-bottom: 3px solid #ff8500;
+}
+
+.inicio h1 {
+    max-width: 850px;
+    text-shadow: 2px 4px 15px #000000;
+}
+
+.inicio p {
+    color: #eeeeee;
+}
+
+.inicio .botao {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 768px) {
+
+    .inicio {
+        background-position: 65% center;
+        min-height: 80vh;
+    }
+
+    .inicio h1 {
+        font-size: 45px;
+    }
+
+}
+.botao-secundario {
+    display: inline-block;
+    padding: 16px 28px;
+    margin-top: 15px;
+    border: 2px solid #ff8500;
+    border-radius: 6px;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.botao-secundario:hover {
+    background: #ff8500;
+    color: #080808;
+}
+
+.botao-secundario i {
+    margin-right: 8px;
+}
+/* FAIXA DE DIFERENCIAIS */
+
+.faixa-diferenciais {
+    background: linear-gradient(
+        135deg, hsl(27, 94%, 51%), #f4974b
+    );
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    padding: 40px 6%;
+    color: #101010;
+    text-align: center;
+}
+
+.diferencial-item {
+    padding: 15px;
+    transition: transform 0.3s;
+}
+
+.diferencial-item:hover {
+    transform: translateY(-8px);
+}
+
+.diferencial-item i {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.diferencial-item h3 {
+    font-size: 25px;
+    margin-bottom: 8px;
+    color: #101010;
+}
+
+.diferencial-item p {
+    font-size: 14px;
+    color: #202020;
+}
+
+@media (max-width: 768px) {
+    .faixa-diferenciais {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        padding: 25px 4%;
+    }
+
+    .diferencial-item h3 {
+        font-size: 21px;
+    }
+}
+/* GALERIA INTERATIVA */
+
+.foto-projeto {
+    cursor: zoom-in;
+}
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.96);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.lightbox.aberta {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 85%;
+    max-height: 75vh;
+    object-fit: contain;
+    border: 2px solid #ff8500;
+    border-radius: 10px;
+    box-shadow: 0 0 35px #ff850033;
+}
+
+.lightbox button {
+    position: absolute;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 35px;
+    cursor: pointer;
+    padding: 15px;
+    transition: 0.3s;
+}
+
+.lightbox button:hover {
+    color: #ff8500;
+}
+
+.fechar-foto {
+    top: 15px;
+    right: 20px;
+}
+
+.foto-anterior {
+    left: 0;
+    top: 45%;
+}
+
+.proxima-foto {
+    right: 0;
+    top: 45%;
+}
+
+#legenda-foto {
+    color: #ffffff;
+    margin-top: 20px;
+    text-align: center;
+    font-size: 18px;
+}
+
+@media (max-width: 768px) {
+    .lightbox img {
+        max-width: 78%;
+    }
+
+    .lightbox button {
+        font-size: 25px;
+        padding: 8px;
+    }
+}
+
+/* FORMULÁRIO DE ORÇAMENTO */
+
+.orcamento {
+    padding: 80px 6%;
+    background: #101010;
+    text-align: center;
+}
+
+.orcamento h2 {
+    font-size: clamp(35px, 5vw, 55px);
+    margin: 15px 0;
+    color: #ffffff;
+}
+
+.orcamento p {
+    color: #bbbbbb;
+    margin-bottom: 30px;
+}
+
+#form-orcamento {
+    max-width: 650px;
+    margin: auto;
+    padding: 35px;
+    background: #1c1c1c;
+    border: 1px solid #383838;
+    border-top: 4px solid #ff8500;
+    border-radius: 15px;
+    text-align: left;
+    box-shadow: 0 10px 35px #00000055;
+}
+
+#form-orcamento label {
+    display: block;
+    color: #ffffff;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+#form-orcamento input,
+#form-orcamento select,
+#form-orcamento textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 16px;
+    margin-bottom: 22px;
+    background: #101010;
+    border: 1px solid #444444;
+    border-radius: 7px;
+    color: #ffffff;
+    font: inherit;
+    transition: 0.3s;
+}
+
+#form-orcamento input:focus,
+#form-orcamento select:focus,
+#form-orcamento textarea:focus {
+    outline: none;
+    border-color: #ff8500;
+    box-shadow: 0 0 10px #ff850033;
+}
+
+#form-orcamento textarea {
+    resize: vertical;
+}
+
+#form-orcamento button {
+    width: 100%;
+    padding: 18px;
+    background: #ff8500;
+    color: #101010;
+    border: none;
+    border-radius: 7px;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#form-orcamento button:hover {
+    background: #ffad45;
+    transform: translateY(-3px);
+}
+
+#form-orcamento button i {
+    font-size: 23px;
+    margin-right: 8px;
+}
+
+@media (max-width: 768px) {
+    #form-orcamento {
+        padding: 20px;
+    }
+}
+
+/* EFEITOS PROFISSIONAIS NOS SERVIÇOS */
+
+.card-servico {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+}
+
+.card-servico:hover {
+    transform: translateY(-10px);
+    border-color: #ff8500;
+    box-shadow: 0 10px 30px #ff850025;
+}
+
+.card-servico i {
+    color: #ff8500;
+    font-size: 40px;
+    margin-bottom: 20px;
+    transition: transform 0.4s;
+}
+
+.card-servico:hover i {
+    transform: scale(1.15);
+}
+
+.card-servico::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: #ff8500;
+    transition: width 0.4s;
+}
+
+.card-servico:hover::after {
+    width: 100%;
+}
+
+/* BOTÃO VOLTAR AO TOPO */
+
+html {
+    scroll-behavior: smooth;
+}
+
+section[id] {
+    scroll-margin-top: 110px;
+}
+
+#voltar-topo {
+    position: fixed;
+    bottom: 95px;
+    right: 20px;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: #ff8500;
+    color: #101010;
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 998;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+    box-shadow: 0 5px 20px #00000055;
+}
+
+#voltar-topo.visivel {
+    opacity: 1;
+    visibility: visible;
+}
+
+#voltar-topo:hover {
+    background: #ffad45;
+    transform: translateY(-5px);
+}
+
+/* ANIMAÇÕES SUAVES */
+
+.animar {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease,
+                transform 0.7s ease;
+}
+
+.animar.aparecer {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .animar {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* EFEITO MÁQUINA DE ESCREVER */
+
+#texto-digitando {
+    min-height: 3.2em;
+}
+
+#texto-digitando.digitando::after {
+    content: "|";
+    color: #ff8500;
+    margin-left: 5px;
+    animation: piscar 0.7s infinite;
+}
+
+@keyframes piscar {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #texto-digitando::after {
+        animation: none;
+    }
+}
