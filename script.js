@@ -1,4 +1,4 @@
-i
+
 // MENU RESPONSIVO
 
 const botaoMenu = document.getElementById("menu-mobile");
